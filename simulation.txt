@@ -1,0 +1,26 @@
+1. adım: Gazebo'yu çalıştırma
+	cd ~/PX4-Autopilot
+	make px4_sitl gz_x500_depth
+2. adım: İletişim Köprüsü(MicroXRCE-DDS)
+	MicroXRCEAgent udp4 -p 8888
+3. adım: Mavros (!!! Mavros kullanmıyoruz !!!)
+	ros2 launch mavros px4.launch
+4. adım: Kamera Köprüsü
+	cd ~/ros2_ws
+	source venv_ros2/bin/activate
+	source install/setup.bash
+	ros2 run simple_takeoff custom_bridge
+5. adım: OpenCV Görüntü İşleme
+	cd ~/ros2_ws
+	source venv_ros2/bin/activate
+	source install/setup.bash
+	ros2 run simple_takeoff camera_processor
+6.adım: Uçuş Kodu
+	cd ~/ros2_ws
+	source venv_ros2/bin/activate
+	source install/setup.bash
+	ros2 run simple_takeoff "Kod dosyası"
+	
+
+
+
